@@ -121,8 +121,8 @@
     semaphore_restart_necessary: >-
       {{
         semaphore_support_files_result.changed | default(false)
-        or semaphore_systemd_service_result.changed | default(false)
         or semaphore_container_image_pull_result_ansible_module.changed | default(false)
         or semaphore_container_image_pull_result_command.changed | default(false)
         or semaphore_container_image_build_result.changed | default(false)
+        or semaphore_systemd_service_result.changed | default(false)
       }}
