@@ -116,6 +116,9 @@
     mode: "0644"
   register: semaphore_systemd_service_result
 
+- name: Determine whether Semaphore UI container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Semaphore UI needs a restart
   ansible.builtin.set_fact:
     semaphore_restart_necessary: >-
@@ -127,4 +130,5 @@
         or semaphore_network_creation_result_ansible_module.changed | default(false)
         or semaphore_network_creation_result_command.changed | default(false)
         or semaphore_systemd_service_result.changed | default(false)
+        or semaphore_container_stale | bool
       }}
