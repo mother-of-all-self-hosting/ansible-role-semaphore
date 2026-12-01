@@ -48,6 +48,13 @@
     - { "name": "semaphore_environment_variables_semaphore_metrics_username", when: "{{ semaphore_environment_variables_semaphore_metrics_enabled }}" }
     - { "name": "semaphore_environment_variables_semaphore_metrics_password", when: "{{ semaphore_environment_variables_semaphore_metrics_enabled }}" }
 
+- name: Fail if Semaphore UI architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ semaphore_architecture }}`) which is not currently supported.
+      This Semaphore UI role also does not support self-building yet, so it's not possible to make use of it.
+  when: "semaphore_architecture not in ['amd64', 'arm64']"
+
 - name: Fail if Semaphore UI database type invalid
   ansible.builtin.fail:
     msg: >-

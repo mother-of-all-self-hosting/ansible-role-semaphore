@@ -22,6 +22,8 @@ semaphore_customized_container_src_path: "{{ semaphore_base_path }}/customized-c
 # renovate: datasource=docker depName=semaphoreui/semaphore versioning=semver
 semaphore_version: 2.20.24
 
+semaphore_architecture: amd64
+
 semaphore_uid: ""
 semaphore_gid: ""
 
