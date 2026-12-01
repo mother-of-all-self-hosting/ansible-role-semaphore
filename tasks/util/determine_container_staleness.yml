@@ -59,6 +59,7 @@
       loop:
         - "{{ semaphore_base_path }}/env"
         - "{{ semaphore_base_path }}/labels"
+        - "{{ semaphore_base_path }}/passwd"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ semaphore_identifier }}.service"
 
 - name: Determine whether Semaphore UI container is stale
