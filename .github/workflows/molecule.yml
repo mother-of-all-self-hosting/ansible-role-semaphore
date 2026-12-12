@@ -45,6 +45,7 @@ jobs:
           - ubuntu2604
         scenario:
           - default
+          - default-stale-container
           # Do not run the scenario with MariaDB as it is expected to fail. See: https://github.com/semaphoreui/semaphore/issues/3726
           # - mariadb
           - postgres
