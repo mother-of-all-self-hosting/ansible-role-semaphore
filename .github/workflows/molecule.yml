@@ -73,15 +73,6 @@ jobs:
         working-directory: semaphore
         run: pip install -r molecule/requirements.txt
 
-      - name: Cache Ansible collections
-        uses: actions/cache@v6.1.0
-        with:
-          path: ~/.ansible/collections
-          # Every scenario brings its own requirements, so the key has to cover
-          # all of them - keying on the `default` scenario alone would serve a
-          # stale cache to the other scenarios when only their requirements change.
-          key: ansible-collections-${{ hashFiles('semaphore/molecule/*/requirements.yml') }}
-
       # The runner ships AppArmor profiles for individual programs (wg-quick, mosquitto, ...),
       # which attach by path.
       # Docker inside the Molecule instance cannot confine its containers with AppArmor,
